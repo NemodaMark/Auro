@@ -1,0 +1,528 @@
+.navbar{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: #ededed;
+    padding: 6px 14px; /* korábban nagyobb volt */
+    position: relative; /* mobil menü pozicionálásához */
+    height: 56px; /* fix vagy minimum magasság */
+}
+
+.navbar.dark{
+    background: #1c1c1c;
+}
+
+.app-title{
+    cursor: pointer;
+    color: #ffd60a;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 20px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-title.dark{
+    color: #bf5af2;
+}
+
+ul{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    row-gap: 15px;
+}
+
+ul li{
+    display: flex;
+    align-items: center;
+    margin: 0 6px;
+    font-size: 16px;
+    cursor: pointer;
+    height: 100%;
+}
+
+/* biztosítsuk, hogy profil kép és egyéb elemek illeszkedjenek az alacsony sávhoz */
+.profile img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
+
+.film-list, .login-signup, .profile {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.film-list:hover, 
+.login-signup:hover {
+  transform: scale(1.05);
+}
+
+.profile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.profile:hover {
+  transform: scale(1.05);
+}
+
+/* Világos téma */
+.app-container.light .profile {
+  border-color: black; /* Fekete körvonal világos módban */
+}
+
+/* Sötét téma */
+.app-container.dark .profile {
+  border-color: white; /* Fehér körvonal sötét módban */
+}
+
+.profile img {
+  width: 100%; /* Kép kitöltése */
+  height: 100%; /* Arányok megtartása */
+  object-fit: cover; /* Kép kitöltése */
+  display: block; /* Kép megjelenítése */
+}
+
+/* Profil konténer - relative pozíció a dropdown-hoz */
+.profile-container {
+  position: relative;
+}
+
+/* Lenyíló profil menü */
+.profile-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  min-width: 220px;
+  padding: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 1000;
+  animation: slideDown 0.2s ease;
+}
+
+.app-container.dark .profile-dropdown {
+  background: #2a2a2a;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: #000000;
+  font-size: 0.95rem;
+}
+
+.app-container.dark .dropdown-item {
+  color: #ffffff;
+}
+
+.dropdown-item:hover {
+  background: #ffd60a;
+  color: #000000;
+}
+
+.app-container.dark .dropdown-item:hover {
+  background: #bf5af2;
+  color: #ffffff;
+}
+
+.dropdown-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.app-container.dark .dropdown-icon {
+  filter: invert(1);
+}
+
+.app-container.dark .dropdown-item:hover .dropdown-icon {
+  filter: invert(0);
+}
+
+.left-items, .right-items, .center-items {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.left-items {
+    margin-right: auto;
+    gap: 20px;
+}
+
+.center-items {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.right-items {
+    margin-left: auto;
+    gap: 20px;
+}
+
+.left-items.dark, .right-items.dark, .center-items.dark li {
+    color: #ffffff;
+}
+
+.mode-icon{
+    width: 50px;
+    cursor: pointer;
+    margin-left: 40px;
+    filter: brightness(1); /* alapból világos */
+}
+
+.navbar.dark .mode-icon {
+    filter: brightness(0) invert(1); /* sötét mód: világos mód (napocska) fehér */
+}
+
+.search-box{
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 10px;
+}
+
+/* alap: csak az ikon látszik amikor zárt */
+.search-box.closed {
+  padding: 6px;
+  background: transparent;
+  border-radius: 50px;
+}
+.search-box.closed .navbar-search-input,
+.search-box.closed .search-results {
+  display: none;
+}
+
+/* nyitott állapot: input és találatok látszanak */
+.search-box.open {
+  background: #ffffff;
+  padding: 8px 14px;
+  border-radius: 50px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* kereső ikon */
+.search-box img.search-icon-black {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.app-container.dark .search-box img.search-icon-black {
+  filter: invert(1) brightness(2);
+}
+
+/* Sötét módban: ha a kereső nyitva van, az ikon legyen fekete */
+.app-container.dark .search-box.open img.search-icon-black {
+  filter: invert(0) brightness(1);
+}
+
+/* ha szükséges, finomhangolás: kicsit sötétebb árnyalat kattintáskor */
+.app-container.dark .search-box.open img.search-icon-black:active,
+.app-container.dark .search-box.open img.search-icon-black:focus {
+  filter: invert(0) brightness(0.9);
+}
+
+/* input stílus */
+.navbar-search-input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 6px 8px;
+  font-size: 15px;
+  color: #000;
+  min-width: 180px;
+}
+
+/* dark mode adjustments */
+.app-container.dark .search-box.open {
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+.app-container.dark .navbar-search-input {
+  color: #000;
+}
+
+/* találatok pozicionálása */
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  z-index: 1200;
+  max-height: 220px;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  padding: 6px 0;
+}
+
+.app-container.dark .search-results {
+  color: #fff;
+  background: #1f1f1f;
+  border-color: #333;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.search-result-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  color: inherit;
+}
+.search-result-item:hover {
+  background: #f0f0f0;
+}
+
+.app-container.dark .search-result-item:hover {
+  background: #2f2f2f;
+}
+
+/* Hamburger gomb (alapból rejtve) */
+.hamburger { display: none; }
+.hamburger-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.hamburger-btn img{ 
+  width: 26px; 
+  height: 26px; 
+}
+.hamburger-btn:hover { 
+  background: #ffffff; 
+  transform: scale(1.05);
+}
+.navbar.dark .hamburger-btn:hover{ 
+  background: #2a22a2; 
+}
+
+/* Hamburger ikon fehér sötét módban */
+.navbar.dark .hamburger-btn img {
+  filter: invert(1) brightness(2);
+}
+
+/* Ha szeretnéd a gomb háttérét is fehérre állítani sötét módban */
+.navbar.dark .hamburger-btn {
+  background: transparent; /* maradjon átlátszó, vagy pl.: background: #ffffff20; */
+}
+
+/* Mobil/Tablet lenyíló menü – balra igazítva */
+.mobile-menu{
+  position: absolute;
+  top: 100%;
+  left: 7%;
+  right: auto;                 /* ne legyen középre feszítve */
+  width: min(420px, 86%);      /* kompakt bal oldali panel */
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  padding: 12px;
+  z-index: 1200;
+  display: grid;
+  gap: 12px;
+}
+.app-container.dark .mobile-menu{
+  background: #1f1f1f;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  color: #ffffff;
+}
+
+/* Tablet breakpoint: bal oldalt csak a hamburger, középen cím, jobb oldalt toggle */
+@media screen and (max-width: 1200px) {
+  /* Bal oldal: csak a hamburger látszik */
+  .left-items { gap: 10px; }
+  .left-items .film-list,
+  .left-items .search-box { display: none; }
+  .left-items .hamburger { display: flex; }
+
+  /* Közép: cím marad középen */
+  .center-items { display: flex; }
+
+  /* Jobb oldal: csak a toggle látszik */
+  .right-items { margin-left: auto; gap: 10px; }
+  .right-items .login-signup,
+  .right-items .profile-container { display: none; }
+  .right-items .mode-toggle { display: flex; }
+}
+
+/* Kis mobil – kicsit beljebb a panel */
+@media screen and (max-width: 480px) {
+  .mobile-menu{ left: 4%; width: 92%; }
+}
+
+/* Lenyíló sáv profil sor */
+.profile-row{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 4px;
+}
+
+.menu-profile-img{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;        /* kerek kép */
+  object-fit: cover;
+  border: 2px solid #ffd60a; /* világos téma keret */
+  box-shadow: 0 1px 6px rgba(0,0,0,0.15);
+}
+
+.app-container.dark .menu-profile-img{
+  border-color: #bf5af2;     /* sötét téma keret */
+}
+
+.profile-actions{
+  display: grid;
+  gap: 6px;
+}
+
+/* Filmlista gomb – kompakt, hangsúlyos */
+.mobile-menu button.mobile-item{
+  background: #ffd60a;
+  color: #000;
+  border: 1px solid #e3b600;
+  border-radius: 10px;        /* szebb kerekítés */
+  padding: 10px 14px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+  transition: transform .15s ease, box-shadow .15s ease, filter .2s ease;
+  cursor: pointer;
+}
+
+.mobile-menu button.mobile-item:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.14);
+}
+
+.mobile-menu button.mobile-item:active{
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0,0,0,.14);
+}
+
+.app-container.dark .mobile-menu button.mobile-item{
+  background: #bf5af2;
+  color: #fff;
+  border: 1px solid #9542c3;
+}
+
+.search-results {
+  position: absolute;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  z-index: 1000;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.search-result-item:hover {
+  background: #f0f0f0;
+}
+
+/* Filmfeltöltés ugyanazokkal a tulajdonságokkal, mint a többi szöveges elem */
+.film-upload {
+  color: inherit;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.film-upload:hover {
+  transform: scale(1.05);
+}
+
+/* Tablet breakpoint: elrejteni a Filmfeltöltés-t is (ahogy a Filmlistát) */
+@media screen and (max-width: 1200px) {
+  .left-items .film-list,
+  .left-items .search-box,
+  .left-items .film-upload { 
+    display: none; 
+  }
+}
+
+/* Theme switch (vízszintes) */
+.theme-switch { display: inline-block; width: 56px; height: 30px; position: relative; }
+.theme-switch-input { position: absolute; opacity: 0; width: 0; height: 0; }
+.theme-switch-label { display: block; cursor: pointer; user-select: none; border-radius: 30px; position: relative; }
+.theme-switch-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  background: #e9e9e9;
+  transition: background 0.25s ease;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+}
+.theme-switch-switch {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.25s ease, background 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* Checked state moves the knob to the right */
+.theme-switch-input:checked + .theme-switch-label .theme-switch-inner { background: #4a4a4a; }
+.theme-switch-input:checked + .theme-switch-label .theme-switch-switch { transform: translateX(26px); }
+
+/* Light / dark theme tweaks */
+.app-container.light .theme-switch-inner { background: #e9e9e9; }
+.app-container.light .theme-switch-switch { background: #fff; }
+
+.app-container.dark .theme-switch-inner { background: #333333; }
+.app-container.dark .theme-switch-switch { background: #ffffff; }
+
+/* Focus outline for accessibility */
+.theme-switch-input:focus + .theme-switch-label { outline: none; box-shadow: 0 0 0 4px rgba(100,120,255,0.12); }

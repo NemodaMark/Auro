@@ -1,0 +1,69 @@
+/* kompakt inline + teljes oldal stílusok */
+
+.settings-inline-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* switch alapok */
+.settings-switch {
+  position: relative;
+  width: 56px;
+  height: 28px;
+  display: inline-block;
+}
+.settings-switch-input { position: absolute; opacity: 0; width: 0; height: 0; }
+.settings-switch-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 14px;
+  transform: translateY(-50%);
+  background: #e0e0e0;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+.settings-switch-thumb {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  transition: transform 0.22s ease, background 0.2s ease;
+}
+.settings-switch-input:checked + .settings-switch-track {
+  background: #4a4a4a;
+}
+.settings-switch-input:checked + .settings-switch-track + .settings-switch-thumb {
+  transform: translateY(-50%) translateX(28px);
+}
+
+/* inline label */
+.settings-inline-label {
+  font-size: 0.9rem;
+  color: inherit;
+}
+
+/* settings page */
+.settings-page { padding: 24px; }
+.setting-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
+
+/* dark mode tweaks */
+.app-container.dark .settings-switch-track { background: #444; }
+.app-container.dark .settings-switch-thumb { background: #fff; }
+
+/* dropdown specific sizing */
+.profile-dropdown .settings-inline .settings-inline-container { padding: 6px 0; }
+
+/* kisebb képernyőn alkalmazkodik */
+@media (max-width:640px){
+  .settings-switch { width:48px; height:24px; }
+  .settings-switch-thumb { width:18px; height:18px; left:3px; }
+  .settings-switch-input:checked + .settings-switch-track + .settings-switch-thumb { transform: translateY(-50%) translateX(24px); }
+}

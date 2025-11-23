@@ -1,0 +1,119 @@
+/* Egyszerű, reszponzív filmkártya */
+
+.movie-card {
+  width: 100%; 
+  max-width: 220px; /* max szélesség hozzáadva */
+  background: #ffffffd9; 
+  border-radius: 10px; 
+  overflow: hidden;
+  box-shadow: 0 6px 18px #0000001f;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  user-select: none;
+  display: flex; /* grid → flex */
+  flex-direction: column; /* függőleges elrendezés */
+  margin: 20px 100px; /* 30px 5% → 0, a grid gap kezeli */
+}
+
+.movie-card:focus {
+  outline: 2px solid #ffd60a;
+  outline-offset: 3px;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px #0000002e;
+}
+
+/* Poster */
+.poster-wrap {
+  width: 100%; 
+  aspect-ratio: 2 / 3;
+  height: auto; /* 100% → auto */
+  margin: 4px 10px 0; 
+  overflow: hidden;
+  background: linear-gradient(180deg, #eeeeee, #dddddd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px; 
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        
+}
+
+.poster.placeholder {
+  color: #666666;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+/* Title area */
+.card-content {
+  padding: 6px 8px 4px;
+}
+
+.title {
+  font-size: 0.88rem;
+  margin: 0;
+  color: #111111;
+}
+
+.details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 300ms ease, padding 300ms ease, opacity 200ms ease;
+  padding: 0 8px; /* 10px → 8px */
+  opacity: 0;
+}
+
+.details.visible {
+  padding: 6px 8px 10px; /* 8px 10px 12px → kisebb */
+  max-height: 100px; /* 110px → 100px */
+  opacity: 1;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column; 
+  gap: 2px; /* 3px → 2px */
+  margin-bottom: 4px; /* 6px → 4px */
+  font-size: 0.78rem; /* 0.85rem → 0.78rem */
+  color: #333333;
+}
+
+.meta-item {
+  display: block;
+}
+
+.meta-item strong {
+  color: #000000;
+}
+
+.app-container.dark .meta-item strong {
+  color: #ffffff;
+}
+
+/* Dark theme */
+.app-container.dark .movie-card {
+  background: #1e1e1ed9; 
+  color: #eeeeee;
+  box-shadow: 0 6px 18px #00000099; 
+}
+
+.app-container.dark .title { color: #bf5af2; }
+.app-container.dark .meta { color: #dddddd; }
+
+/* Reszponzív: kisebb kártya mobilon */
+@media (max-width: 480px) {
+  .movie-card { max-width: 90%; }
+  .poster-wrap { width: 88%; }
+  .title { font-size: 0.85rem; }
+  .meta { font-size: 0.75rem; }
+}

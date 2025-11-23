@@ -1,0 +1,618 @@
+.movie-profile-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.back-btn {
+  background: #ffd60a;
+  color: #000000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 24px;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #e3b600;
+  transform: translateY(-2px);
+}
+
+.app-container.dark .back-btn {
+  background: #bf5af2;
+  color: #ffffff;
+}
+
+.app-container.dark .back-btn:hover {
+  background: #a347d9;
+}
+
+.movie-profile-content {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 40px;
+  background: #ffffffd9;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.app-container.dark .movie-profile-content {
+  background: #1e1e1ed9;
+  color: #eeeeee;
+}
+
+.movie-poster-large {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.movie-poster-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-poster-large .placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #eeeeee, #dddddd);
+  color: #666666;
+  font-weight: 700;
+}
+
+.movie-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.movie-title {
+  font-size: 2.5rem;
+  margin: 0;
+  color: #111111;
+}
+
+.app-container.dark .movie-title {
+  color: #bf5af2;
+}
+
+.movie-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.app-container.dark .movie-meta {
+  background: #2a2a2a;
+}
+
+.movie-meta p {
+  margin: 0;
+  font-size: 1rem;
+  color: #333333;
+}
+
+.app-container.dark .movie-meta p {
+  color: #dddddd;
+}
+
+.movie-meta strong {
+  color: #000000;
+}
+
+.app-container.dark .movie-meta strong {
+  color: #ffffff;
+}
+
+.movie-description {
+  margin-top: 10px;
+}
+
+.movie-description h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: #111111;
+}
+
+.app-container.dark .movie-description h2 {
+  color: #ffffff;
+}
+
+.movie-description p {
+  line-height: 1.6;
+  color: #333333;
+  font-size: 1.05rem;
+}
+
+.app-container.dark .movie-description p {
+  color: #cccccc;
+}
+
+/* Értékelő gombok */
+.reaction-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.reaction-btn {
+  width: 60px;
+  height: 60px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: #f5f5f5;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.app-container.dark .reaction-btn {
+  /* világos (fehér) gombok sötét módban */
+  background: #2a2a2a; /* vissza a sötét gombháttérhez (ne legyen tiszta fehér) */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+  border-color: rgba(255,255,255,0.06);
+}
+
+.reaction-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(0.3);
+  transition: filter 0.3s ease;
+}
+
+/* ikonok normál megjelenítése fehér háttéren */
+.app-container.dark .reaction-btn img {
+  filter: brightness(0) invert(1);
+  transition: filter 0.2s ease;
+}
+
+/* opcionális: finom kontraszt a gombok között */
+.app-container.dark .reaction-btn {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Like gomb - zöld */
+.like-btn {
+  color: #000;
+  border-color: #4caf50;
+}
+
+.like-btn:hover,
+.like-btn.active {
+  background: #4caf50;
+  transform: scale(1.1);
+}
+
+.like-btn:hover img,
+.like-btn.active img {
+  filter: brightness(0) invert(1);
+}
+
+/* Dislike gomb - piros */
+.dislike-btn {
+  border-color: #f44336;
+}
+
+.dislike-btn:hover,
+.dislike-btn.active {
+  background: #f44336;
+  transform: scale(1.1);
+}
+
+.dislike-btn:hover img,
+.dislike-btn.active img {
+  filter: brightness(0) invert(1);
+}
+
+/* Favorite gomb - sárga */
+.favorite-btn {
+  border-color: #ffd60a;
+}
+
+.favorite-btn:hover,
+.favorite-btn.active {
+  background: #ffd60a;
+  transform: scale(1.1);
+}
+
+.favorite-btn:hover img,
+.favorite-btn.active img {
+  filter: brightness(0) invert(1);
+}
+
+.error-message {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.2rem;
+  color: #666666;
+}
+
+.app-container.dark .error-message {
+  color: #aaaaaa;
+}
+
+/* Komment szekció */
+.comments-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #e0e0e0;
+}
+
+.app-container.dark .comments-section {
+  border-top-color: #3a3a3a;
+}
+
+.comments-title {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: #111111;
+}
+
+.app-container.dark .comments-title {
+  color: #ffffff;
+}
+
+/* Komment form */
+.comment-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.comment-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #ffffff;
+  color: #111111;
+  transition: border-color 0.2s ease, box-shadow 0.15s ease;
+}
+
+.comment-input:focus {
+  outline: none;
+  border-color: #ffd60a;
+  box-shadow: 0 4px 12px rgba(255, 214, 10, 0.12);
+}
+
+.app-container.dark .comment-input {
+  background: #2a2a2a;
+  border-color: #3a3a3a;
+  color: #ffffff;
+}
+
+.app-container.dark .comment-input:focus {
+  border-color: #bf5af2;
+  box-shadow: 0 4px 12px rgba(191, 90, 242, 0.08);
+}
+
+.comment-submit-btn {
+  padding: 12px 18px;
+  background: #ffd60a;
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.comment-submit-btn:hover {
+  background: #e3b600;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.app-container.dark .comment-submit-btn {
+  background: #bf5af2;
+  color: #ffffff;
+}
+
+.app-container.dark .comment-submit-btn:hover {
+  background: #a347d9;
+}
+
+/* Kommentek lista */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comment-item {
+  padding: 14px 16px;
+  background: #f8f8f8;
+  border-radius: 10px;
+  border-left: 3px solid #ffd60a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.app-container.dark .comment-item {
+  background: #222222;
+  border-left-color: #bf5af2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.comment-author {
+  font-weight: 700;
+  color: #111111;
+  font-size: 0.95rem;
+}
+
+.app-container.dark .comment-author {
+  color: #bf5af2;
+}
+
+.comment-date {
+  font-size: 0.82rem;
+  color: #777777;
+}
+
+.app-container.dark .comment-date {
+  color: #aaaaaa;
+}
+
+.comment-text {
+  margin: 0;
+  color: #333333;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.app-container.dark .comment-text {
+  color: #dddddd;
+}
+
+.no-comments {
+  text-align: center;
+  padding: 20px;
+  color: #666666;
+  font-style: italic;
+}
+
+.app-container.dark .no-comments {
+  color: #aaaaaa;
+}
+
+/* Reply / nested replies */
+.comment-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.reply-button {
+  background: transparent;
+  border: 0;
+  color: #666;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.reply-button:hover {
+  background: rgba(0,0,0,0.04);
+  transform: translateY(-1px);
+}
+.app-container.dark .reply-button:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.reply-form {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.reply-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+}
+.app-container.dark .reply-input {
+  background: #222;
+  border-color: #3a3a3a;
+  color: #fff;
+}
+
+.reply-submit-btn {
+  padding: 8px 12px;
+  background: #ffd60a;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.reply-submit-btn:hover {
+  background: #e3b600;
+}
+
+/* replies list styling */
+.replies-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 18px; /* indent replies */
+}
+
+.reply-item {
+  background: rgba(0,0,0,0.02);
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #ddd;
+}
+.app-container.dark .reply-item {
+  background: rgba(255,255,255,0.02);
+  border-left-color: rgba(191,90,242,0.4);
+}
+
+.reply-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.reply-author {
+  font-weight: 700;
+  color: #111;
+}
+.app-container.dark .reply-author {
+  color: #bf5af2;
+}
+
+.reply-date {
+  font-size: 0.82rem;
+  color: #777;
+}
+.app-container.dark .reply-date {
+  color: #aaa;
+}
+
+.reply-text {
+  margin: 0;
+  color: #333;
+  white-space: pre-wrap;
+}
+.app-container.dark .reply-text {
+  color: #ddd;
+}
+
+/* Rating row (5 csillag + százalék) */
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.stars {
+  display: flex;
+  gap: 6px;
+}
+
+/* --- Stars: vastagabb és sötét módban fehér --- */
+
+/* Átméretezés + "vastagabb" hatás drop-shadow-dal */
+.star-icon {
+  width: 22px;                 /* nagyobb, vastagabb megjelenés */
+  height: 22px;
+  object-fit: contain;
+  transition: filter 0.18s ease, transform 0.15s ease;
+  /* alapszínezés + vastagítás illúzió (kis drop-shadow többszörözéssel) */
+  filter: grayscale(100%) brightness(0.85)
+          drop-shadow(0 0 0.6px rgba(0,0,0,0.6))
+          drop-shadow(0 0 0.6px rgba(0,0,0,0.6));
+}
+
+/* Sötét módban a csillagok legyenek fehérek (override minden más filtert) */
+.app-container.dark .star-icon {
+  filter: brightness(0) invert(1) drop-shadow(0 0 1px rgba(255,255,255,0.08));
+}
+
+/* 100% (rating-full) esetén minden csillag kitöltöttnek látszik és enyhén kiemelkedik */
+.rating-row.rating-full .star-icon {
+  filter: sepia(1) saturate(6) hue-rotate(60deg) brightness(1); /* arany/jól kitöltött megjelenés */
+  transform: scale(1.04);
+}
+
+/* Ha sötét mód és 100%: megtartjuk a "kitöltött" állapot logikát, de fehérre szabjuk */
+.app-container.dark .rating-row.rating-full .star-icon {
+  filter: brightness(0) invert(1); /* fehér kitöltött csillag sötét módban */
+  transform: scale(1.04);
+}
+
+/* zero ratingnél maradjon konzisztens (méret visszaállítható ha kell) */
+.rating-row.rating-zero .star-icon {
+  transform: none;
+}
+
+/* százalék megjelenítése */
+.rating-percent {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #777;
+}
+
+/* full rating (100%) - zöld / kedvező */
+.rating-row.rating-full .star-icon {
+  filter: sepia(1) saturate(6) hue-rotate(60deg) brightness(1);
+  transform: scale(1.02);
+}
+.rating-row.rating-full .rating-percent {
+  color: #4caf50;
+}
+
+/* zero rating (0%) - piros */
+.rating-row.rating-zero .star-icon {
+  filter: grayscale(100%) brightness(0.6);
+}
+.rating-row.rating-zero .rating-percent {
+  color: #f44336;
+}
+
+/* ha nincs reakció: aranyas megjelenés (alap) */
+.rating-row:not(.rating-full):not(.rating-zero) .star-icon {
+  filter: sepia(1) saturate(3) hue-rotate(10deg) brightness(0.9) opacity(0.9);
+}
+.rating-row:not(.rating-full):not(.rating-zero) .rating-percent {
+  color: #b0b0b0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .movie-profile-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .movie-poster-large {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .movie-title {
+    font-size: 2rem;
+  }
+
+  .reaction-buttons {
+    justify-content: center;
+  }
+}

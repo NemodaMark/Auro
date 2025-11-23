@@ -1,0 +1,55 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px;
+  backdrop-filter: blur(10px);
+  background: #ffffff1a; 
+  border-radius: 15px;
+  box-shadow: 0 8px 8px 0 #ffd60a33, 
+              inset 0 0 20px #ffd60a1a; 
+  margin: 40px 100px 40px;
+  transition: all 0.3s ease;
+}
+
+.app-container.dark .home-container {
+  background: #4300641a; 
+  box-shadow: 0 8px 8px 0 #bf5af2,
+              inset 0 0 20px #bf5af21a; 
+}
+
+.hero-section {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.hero-section h1 {
+  font-size: 2.7rem;
+  font-weight: 600;
+  color: #000000;
+  display: inline-block;
+  padding: 10px 10px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  color: #666666;
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px 0 #ffd60a26, 
+              inset 0 0 10px #ffd60a1a; 
+}
+
+/* Sötét téma */
+.app-container.dark .hero-section h1 {
+  color: #ffffff;
+}
+
+.app-container.dark .hero-section p {
+  color: #cccccc;
+  background: #4300641a; 
+}
