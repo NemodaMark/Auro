@@ -3,10 +3,11 @@ from pydantic import BaseModel
 class FavoriteOut(BaseModel):
     poster_url : str | None = None
 
-class FavoriteCreate(BaseModel):
+class FavoriteBase(BaseModel):
     user_id : int
     movie_id: int
-class FavoriteDelete(BaseModel):
-    user_id : int
-    movie_id: int
+class FavoriteCreate(FavoriteBase):
+    pass
+class FavoriteDelete(FavoriteBase):
+    pass
 

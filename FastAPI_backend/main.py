@@ -18,7 +18,7 @@ origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,          # engedélyezett források
-    allow_credentials=True,         # ha kell sütis auth
+    allow_credentials=True,         # sütis auth
     allow_methods=["*"],            # GET, POST, PUT, DELETE stb.
     allow_headers=["*"],            # összes header engedélyezése
 )
