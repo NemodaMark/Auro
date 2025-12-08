@@ -1,0 +1,193 @@
+@startuml FilmWebApp Class Diagram
+!define LIGHTBLUE #E3F2FD
+!define LIGHTGREEN #E8F5E9
+!define LIGHTYELLOW #FFF9C4
+!define LIGHTPINK #FCE4EC
+
+' ==================== CORE ENTITIES ====================
+
+class User LIGHTBLUE {
+  + user_id: Integer <<PK>>
+  + username: String(50) <<unique>>
+  + email: String(100) <<unique>>
+  + password_hash: String(255)
+  + avatar_url: String(255)
+  + bio: Text
+  + role_id: Integer <<FK>>
+  + created_at: TIMESTAMP
+  + deleted_at: DateTime
+  --
+  Relationships:
+  + role: Role
+  + movies: List<Movie>
+  + comments: List<Comment>
+  + favorites: List<Favorite>
+  + activities: List<Activity>
+  + sent_messages: List<Message>
+  + received_messages: List<Message>
+  + friendships_requested: List<Friend>
+  + friendships_received: List<Friend>
+}
+
+class Role LIGHTGREEN {
+  + role_id: Integer <<PK>>
+  + role_name: String(50) <<unique>>
+  --
+  Relationships:
+  + users: List<User>
+}
+
+class Movie LIGHTYELLOW {
+  + movie_id: Integer <<PK>>
+  + title: String(150)
+  + release_year: SmallInteger
+  + director: String(100)
+  + genre: String(50)
+  + description: Text
+  + poster_url: String(255)
+  + created_by: Integer <<FK>>
+  + created_at: TIMESTAMP
+  --
+  Relationships:
+  + creator: User
+  + comments: List<Comment>
+  + favorites: List<Favorite>
+  + activities: List<Activity>
+}
+
+' ==================== INTERACTION ENTITIES ====================
+
+class Comment LIGHTPINK {
+  + comment_id: Integer <<PK>>
+  + movie_id: Integer <<FK>>
+  + parent_id: Integer <<FK>> (nullable)
+  + user_id: Integer <<FK>>
+  + content: Text
+  + created_at: TIMESTAMP
+  --
+  Relationships:
+  + movie: Movie
+  + user: User
+  + replies: List<Comment>
+  + parent: Comment
+}
+
+class Favorite LIGHTPINK {
+  + user_id: Integer <<PK, FK>>
+  + movie_id: Integer <<PK, FK>>
+  + added_at: TIMESTAMP
+  --
+  Relationships:
+  + user: User
+  + movie: Movie
+}
+
+class Message LIGHTPINK {
+  + message_id: Integer <<PK>>
+  + sender_id: Integer <<FK>>
+  + receiver_id: Integer <<FK>>
+  + content: Text
+  + created_at: TIMESTAMP
+  + read_at: DateTime
+  --
+  Relationships:
+  + sender: User
+  + receiver: User
+}
+
+class Friend LIGHTPINK {
+  + requester_id: Integer <<PK, FK>>
+  + addressee_id: Integer <<PK, FK>>
+  + status: Enum(pending, accepted, declined)
+  + requested_at: TIMESTAMP
+  + accepted_at: DateTime
+  --
+  Constraints:
+  requester_id <> addressee_id
+  --
+  Relationships:
+  + requester: User
+  + addressee: User
+}
+
+class Activity LIGHTGREEN {
+  + activity_id: Integer <<PK>>
+  + user_id: Integer <<FK>>
+  + type: Enum(comment, favorite, friendship)
+  + target_movie_id: Integer <<FK>>
+  + target_user_id: Integer <<FK>>
+  + created_at: TIMESTAMP
+  --
+  Relationships:
+  + user: User
+  + movie: Movie
+  + target_user: User
+}
+
+' ==================== RELATIONSHIPS ====================
+
+' User - Role (Many-to-One)
+User "0..*" --> "1" Role : belongs to
+
+' User - Movie (One-to-Many)
+User "1" --> "0..*" Movie : creates
+
+' User - Comment (One-to-Many)
+User "1" --> "0..*" Comment : writes
+
+' Movie - Comment (One-to-Many)
+Movie "1" --> "0..*" Comment : has
+
+' Comment - Comment (Self-referencing, One-to-Many)
+Comment "0..1" --> "0..*" Comment : replies to
+
+' User - Favorite - Movie (Many-to-Many)
+User "0..*" --> "0..*" Favorite
+Movie "0..*" --> "0..*" Favorite
+Favorite --> User
+Favorite --> Movie
+
+' User - Message (One-to-Many, bidirectional)
+User "1" --> "0..*" Message : sends
+User "1" --> "0..*" Message : receives
+
+' User - Friend - User (Many-to-Many self-referencing)
+User "0..*" --> "0..*" Friend : requests
+User "0..*" --> "0..*" Friend : receives request
+Friend --> User : requester
+Friend --> User : addressee
+
+' User - Activity (One-to-Many)
+User "1" --> "0..*" Activity : performs
+
+' Movie - Activity (One-to-Many)
+Movie "1" --> "0..*" Activity : related to
+
+' Activity - User (target)
+Activity "0..*" --> "0..1" User : targets
+
+note right of User
+  Central entity representing
+  application users with
+  authentication and profile data
+end note
+
+note right of Movie
+  Stores film information
+  including metadata and
+  media references
+end note
+
+note bottom of Friend
+  Self-referencing many-to-many
+  with status tracking for
+  friendship management
+end note
+
+note bottom of Comment
+  Supports nested comments
+  through self-referencing
+  parent_id
+end note
+
+@enduml

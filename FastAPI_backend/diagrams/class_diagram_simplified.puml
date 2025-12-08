@@ -1,0 +1,90 @@
+@startuml FilmWebApp Simplified Class Diagram
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam class {
+    BackgroundColor #E3F2FD
+    BorderColor #1976D2
+    ArrowColor #1976D2
+}
+
+' Simplified version - only main attributes
+
+class User {
+  + user_id: Integer
+  + username: String
+  + email: String
+  + password_hash: String
+  + avatar_url: String
+  + bio: Text
+  + role_id: Integer
+  + created_at: TIMESTAMP
+}
+
+class Role {
+  + role_id: Integer
+  + role_name: String
+}
+
+class Movie {
+  + movie_id: Integer
+  + title: String
+  + release_year: SmallInteger
+  + director: String
+  + genre: String
+  + poster_url: String
+  + created_by: Integer
+}
+
+class Comment {
+  + comment_id: Integer
+  + movie_id: Integer
+  + parent_id: Integer
+  + user_id: Integer
+  + content: Text
+  + created_at: TIMESTAMP
+}
+
+class Favorite {
+  + user_id: Integer
+  + movie_id: Integer
+  + added_at: TIMESTAMP
+}
+
+class Message {
+  + message_id: Integer
+  + sender_id: Integer
+  + receiver_id: Integer
+  + content: Text
+  + created_at: TIMESTAMP
+}
+
+class Friend {
+  + requester_id: Integer
+  + addressee_id: Integer
+  + status: Enum
+  + requested_at: TIMESTAMP
+}
+
+class Activity {
+  + activity_id: Integer
+  + user_id: Integer
+  + type: Enum
+  + target_movie_id: Integer
+  + target_user_id: Integer
+}
+
+' Relationships
+User "n" -- "1" Role
+User "1" -- "n" Movie
+User "1" -- "n" Comment
+Movie "1" -- "n" Comment
+User "n" -- "n" Favorite
+Movie "n" -- "n" Favorite
+User "1" -- "n" Message : sends >
+User "1" -- "n" Message : receives >
+User "n" -- "n" Friend
+User "1" -- "n" Activity
+Movie "1" -- "n" Activity
+
+@enduml

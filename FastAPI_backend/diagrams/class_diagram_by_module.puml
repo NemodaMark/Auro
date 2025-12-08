@@ -1,0 +1,103 @@
+@startuml FilmWebApp Class Diagram by Module
+
+' ==================== USER MODULE ====================
+package "User Management" {
+  class User {
+    + user_id: Integer
+    + username: String
+    + email: String
+    + password_hash: String
+    + avatar_url: String
+    + bio: Text
+    + role_id: Integer
+    + created_at: TIMESTAMP
+    + deleted_at: DateTime
+  }
+  
+  class Role {
+    + role_id: Integer
+    + role_name: String
+  }
+  
+  User "n" --> "1" Role
+}
+
+' ==================== CONTENT MODULE ====================
+package "Content Management" {
+  class Movie {
+    + movie_id: Integer
+    + title: String
+    + release_year: SmallInteger
+    + director: String
+    + genre: String
+    + description: Text
+    + poster_url: String
+    + created_by: Integer
+    + created_at: TIMESTAMP
+  }
+  
+  class Comment {
+    + comment_id: Integer
+    + movie_id: Integer
+    + parent_id: Integer
+    + user_id: Integer
+    + content: Text
+    + created_at: TIMESTAMP
+  }
+  
+  class Favorite {
+    + user_id: Integer
+    + movie_id: Integer
+    + added_at: TIMESTAMP
+  }
+  
+  Movie "1" -- "n" Comment
+  Movie "n" -- "n" Favorite
+  Comment "1" o-- "n" Comment : nested replies
+}
+
+' ==================== SOCIAL MODULE ====================
+package "Social Features" {
+  class Friend {
+    + requester_id: Integer
+    + addressee_id: Integer
+    + status: Enum
+    + requested_at: TIMESTAMP
+    + accepted_at: DateTime
+  }
+  
+  class Message {
+    + message_id: Integer
+    + sender_id: Integer
+    + receiver_id: Integer
+    + content: Text
+    + created_at: TIMESTAMP
+    + read_at: DateTime
+  }
+}
+
+' ==================== ACTIVITY MODULE ====================
+package "Activity Tracking" {
+  class Activity {
+    + activity_id: Integer
+    + user_id: Integer
+    + type: Enum
+    + target_movie_id: Integer
+    + target_user_id: Integer
+    + created_at: TIMESTAMP
+  }
+}
+
+' ==================== CROSS-MODULE RELATIONSHIPS ====================
+User "1" -- "n" Movie : creates
+User "1" -- "n" Comment : writes
+User "n" -- "n" Favorite : favorites
+User "1" -- "n" Message : sends
+User "1" -- "n" Message : receives
+User "n" -- "n" Friend : friendship
+User "1" -- "n" Activity : performs
+Movie "1" -- "n" Activity : tracked
+Comment -- User
+Favorite -- User
+
+@enduml
