@@ -1,4 +1,5 @@
-from fastapi import WebSocket, WebSocketDisconnect, Depends
+import token
+from fastapi import WebSocket, WebSocketDisconnect, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from database.DatabaseCreate import get_db
 from sqlalchemy import select
@@ -6,7 +7,9 @@ from typing import Dict
 from models import Message, User
 from datetime import datetime
 from schemas.Message import MessageCreate
-async def messages(websocket: WebSocket,active_connections:Dict[int, WebSocket], user_id: int, db: AsyncSession = Depends(get_db)):
+
+
+async def messages(user_id:int,websocket: WebSocket,active_connections:Dict[int, WebSocket], db: AsyncSession = Depends(get_db)):
     await websocket.accept()
     active_connections[user_id] = websocket
     try:

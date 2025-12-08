@@ -40,7 +40,7 @@ async def create_comment(db: AsyncSession, user_id: int, comment: CommentBase):
         parent = parentdata.scalar_one_or_none()
         if not parent:
             raise HTTPException(status_code=404, detail="Parent comment not found")
-    db_comment = CommentCreate(
+    db_comment = Comment(
         movie_id=comment.movie_id,
         user_id=user_id,
         content=comment.content,

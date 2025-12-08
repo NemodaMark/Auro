@@ -9,11 +9,9 @@ from auth import verify_php_token
 router = APIRouter()
 
 active_connections: Dict[int, WebSocket] = {}
-@router.websocket("/ws/chat")
-async def chat(request:Request ,websocket: WebSocket, db: AsyncSession = Depends(get_db)):
-    verify_data = await verify_php_token(request)
-    user_id = verify_data["data"]["user_id"]
-    await messages(websocket,active_connections,user_id,db)
+@router.websocket("/ws/chat/{user_id}")
+async def chat(websocket: WebSocket, user_id: int, db: AsyncSession = Depends(get_db)):
+    await messages(user_id=user_id,websocket=websocket,active_connections=active_connections,db=db)
 @router.get("/get_messages/{user2_name}")
 async def get_messages(request:Request, user2_name: int, db: AsyncSession = Depends(get_db)):
     verify_data = await verify_php_token(request)
