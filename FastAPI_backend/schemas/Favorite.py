@@ -10,4 +10,3 @@ class FavoriteCreate(FavoriteBase):
     pass
 class FavoriteDelete(FavoriteBase):
     pass
-
