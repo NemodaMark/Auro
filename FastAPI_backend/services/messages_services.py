@@ -1,4 +1,3 @@
-import token
 from fastapi import WebSocket, WebSocketDisconnect, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from database.DatabaseCreate import get_db
